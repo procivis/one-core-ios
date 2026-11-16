@@ -15,13 +15,13 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "ProcivisOneCore",
-            url: "https://onesdk.blob.core.windows.net/core-sdk/141492/ios/ProcivisOneCore.xcframework.zip",
-            checksum: "60d23a245c25ba22904e42fdd38367fe92c7c8a5f0333e96845d073037129aea"
+            url: "https://onesdk.blob.core.windows.net/core-sdk/141461/ios/ProcivisOneCore.xcframework.zip",
+            checksum: "6a53542603741179f0d77ccc934f3c161bde1915d934cfb4a9aa020b27a23f13"
         ),
         .binaryTarget(
             name: "ProcivisOneCoreFFI",
-            url: "https://onesdk.blob.core.windows.net/core-sdk/141492/ios/ProcivisOneCoreFFI.xcframework.zip",
-            checksum: "de27a0f74fe82c58d59c821cbb74cdbc52942aa74d00ff926e24da4d28f0fbab"
+            url: "https://onesdk.blob.core.windows.net/core-sdk/141461/ios/ProcivisOneCoreFFI.xcframework.zip",
+            checksum: "92fcf4bfde02d2de45d1cd41183eb9f74034a89166198fa53f336906af919376"
         ),
     ]
 )
