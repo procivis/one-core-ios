@@ -1,0 +1,57 @@
+image: node:22-alpine
+
+include:
+  - project: "procivis/one/one-operations"
+    file:
+      - "gitlab/ci-tools.gitlab-ci.yml"
+
+stages:
+  - sdk
+
+sdk:create_core_binding:
+  stage: sdk
+  extends:
+    - .ci-tool.create-mr
+  variables:
+    SOURCE_BRANCH: "auto_sdk-$PARENT_PIPELINE_ID"
+    REPO_PATH: $CI_PROJECT_DIR
+    COMMIT_MESSAGE: "Update core bindings from pipeline $NEW_VERSION"
+    MR_TITLE: "Auto SDK: Update Core bindings $CI_COMMIT_REF_NAME"
+  before_script:
+    - |
+      jq --arg version "${NEW_VERSION}" \
+         --arg url "$IOS_LINK" \
+         --arg sha256 "$IOS_SHA256" \
+         '.version = $version |
+          .url = $cocoapodsUrl |
+          .sha256 = $cocoapodsSha256' core-sdk.json > core-sdk-updated.json
+    - mv core-sdk-updated.json core-sdk.json
+    - |
+      python3 -c '
+      import os, re
+
+      new_block = f"""// BEGIN_CORE_SDK_CONFIG
+      let coreUrl = "{os.environ["IOS_CORE_LINK"]}"
+      let coreSha256 = "{os.environ["IOS_CORE_SHA256"]}"
+      let ffiUrl = "{os.environ["IOS_FFI_LINK"]}"
+      let ffiSha256 = "{os.environ["IOS_FFI_SHA256"]}"
+      // END_CORE_SDK_CONFIG"""
+
+      with open("Package.swift") as f:
+          content = f.read()
+
+      updated, count = re.subn(
+          r"// BEGIN_CORE_SDK_CONFIG.*?// END_CORE_SDK_CONFIG",
+          new_block,
+          content,
+          flags=re.DOTALL
+      )
+
+      assert count == 1, f"Expected 1 config block in Package.swift, found {count}"
+
+      with open("Package.swift", "w") as f:
+          f.write(updated)
+      '
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "pipeline" && $NEW_VERSION && $PARENT_PIPELINE_ID
+      when: always
