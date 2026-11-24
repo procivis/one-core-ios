@@ -23,8 +23,8 @@ sdk:create_core_binding:
          --arg url "$IOS_LINK" \
          --arg sha256 "$IOS_SHA256" \
          '.version = $version |
-          .url = $cocoapodsUrl |
-          .sha256 = $cocoapodsSha256' core-sdk.json > core-sdk-updated.json
+          .url = $url |
+          .sha256 = $sha256' core-sdk.json > core-sdk-updated.json
     - mv core-sdk-updated.json core-sdk.json
     - |
       python3 -c '
