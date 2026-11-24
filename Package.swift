@@ -2,10 +2,10 @@
 import PackageDescription
 
 // BEGIN_CORE_SDK_CONFIG
-let coreUrl = "https://onesdk.blob.core.windows.net/core-sdk/141461/ios/ProcivisOneCore.xcframework.zip"
-let coreSha256 = "6a53542603741179f0d77ccc934f3c161bde1915d934cfb4a9aa020b27a23f13"
-let ffiUrl = "https://onesdk.blob.core.windows.net/core-sdk/141461/ios/ProcivisOneCoreFFI.xcframework.zip"
-let ffiSha256 = "92fcf4bfde02d2de45d1cd41183eb9f74034a89166198fa53f336906af919376"
+let coreUrl = "https://onesdk.blob.core.windows.net/core-sdk/143385/ios/ProcivisOneCore.xcframework.zip"
+let coreSha256 = "eaa4a7cbb28b73bed433445e621696070e21f7b392ed5e03175298b1b508dd12"
+let ffiUrl = "https://onesdk.blob.core.windows.net/core-sdk/143385/ios/ProcivisOneCoreFFI.xcframework.zip"
+let ffiSha256 = "e045574f87e69d0e1fbf11cee12e2b751fa04356f4a6f5cc68f4adfef60cee6c"
 // END_CORE_SDK_CONFIG
 
 let package = Package(
