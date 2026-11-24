@@ -1,5 +1,6 @@
 {
-  "url": "https://onesdk.blob.core.windows.net/core-sdk/141461/ios/deploy.zip",
+  "url": "https://onesdk.blob.core.windows.net/core-sdk/143385/ios/deploy.zip",
   "sha1256": "a4482f6d67a360653a46bb977c8365701530b2cb0283ca09c091503f62c3a19a",
-  "version": "1.141461.1"
+  "version": "1.143385.0",
+  "sha256": "6993a257bf2f66e89a536de6427561738f2d6ec23d9de0305c0f0f6d1f581743"
 }
