@@ -3,10 +3,14 @@ image: node:22-alpine
 include:
   - project: "procivis/one/one-operations"
     file:
+      - "gitlab/github.gitlab-ci.yml"
       - "gitlab/ci-tools.gitlab-ci.yml"
+      - "gitlab/bitrise.gitlab-ci.yml"
+      - "gitlab/rules.gitlab-ci.yml"
 
 stages:
   - sdk
+  - publish
 
 sdk:create_core_binding:
   stage: sdk
@@ -55,3 +59,28 @@ sdk:create_core_binding:
   rules:
     - if: $CI_PIPELINE_SOURCE == "pipeline" && $NEW_VERSION && $PARENT_PIPELINE_ID
       when: always
+
+publish:cocoapod:public:
+  stage: publish
+  needs: []
+  extends:
+    - .bitrise:default
+  variables:
+    # ONE-wallet project on Bitrise
+    BITRISE_PROJECT_SLUG: 6ee8c26f-6d7b-4bcb-8ddc-be1ba3cd2687
+    BITRISE_WORKFLOW: iOS_Core_Public_Cocoapod
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: manual
+
+publish:cocoapod:private:
+  stage: publish
+  needs: []
+  extends:
+    - .bitrise:default
+  variables:
+    # ONE-wallet project on Bitrise
+    BITRISE_PROJECT_SLUG: 6ee8c26f-6d7b-4bcb-8ddc-be1ba3cd2687
+    BITRISE_WORKFLOW: iOS_Core_Private_Cocoapod
+  rules:
+    - if: $CI_COMMIT_TAG
