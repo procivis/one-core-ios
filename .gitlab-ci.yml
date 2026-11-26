@@ -11,6 +11,7 @@ include:
 stages:
   - sdk
   - publish
+  - github
 
 sdk:create_core_binding:
   stage: sdk
@@ -84,3 +85,11 @@ publish:cocoapod:private:
     BITRISE_WORKFLOW: iOS_Core_Private_Cocoapod
   rules:
     - if: $CI_COMMIT_TAG
+
+github:push:
+  stage: github
+  variables:
+    GITHUB_PROJECT: "procivis/one-core-ios"
+    PROJECT: $CI_PROJECT_NAME
+  extends:
+    - .ci-tool:open_source_release
